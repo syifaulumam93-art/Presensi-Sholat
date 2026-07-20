@@ -1,0 +1,731 @@
+/* =====================================================
+   PRESENSI SHOLAT DZUHUR
+   SMA NEGERI 15 SURABAYA
+   Style.css
+   Part 1
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --primary:#1565C0;
+    --secondary:#42A5F5;
+    --light:#E3F2FD;
+    --white:#ffffff;
+
+    --glass:rgba(255,255,255,.18);
+    --border:rgba(255,255,255,.30);
+
+    --shadow:
+        0 10px 35px rgba(0,0,0,.18);
+
+    --radius:22px;
+
+    --transition:.35s ease;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #dbeeff 35%,
+            #64B5F6 70%,
+            #1565C0 100%
+        );
+
+    overflow-x:hidden;
+
+    position:relative;
+
+    color:#1d3557;
+
+}
+
+/* ===============================
+   BACKGROUND BLUR
+================================ */
+
+.background-circle{
+
+    position:fixed;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.55;
+
+    z-index:-1;
+
+}
+
+.circle-1{
+
+    width:260px;
+    height:260px;
+
+    background:#64B5F6;
+
+    top:-80px;
+    left:-60px;
+
+}
+
+.circle-2{
+
+    width:300px;
+    height:300px;
+
+    background:#90CAF9;
+
+    bottom:-120px;
+    right:-120px;
+
+}
+
+/* ===============================
+   CONTAINER
+================================ */
+
+.container{
+
+    width:100%;
+
+    max-width:480px;
+
+    margin:auto;
+
+    padding:22px 18px 50px;
+
+}
+
+/* ===============================
+   GLASS CARD
+================================ */
+
+.glass{
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(16px);
+
+    -webkit-backdrop-filter:blur(16px);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ===============================
+   HEADER
+================================ */
+
+.header{
+
+    padding:28px;
+
+    text-align:center;
+
+    margin-bottom:22px;
+
+}
+
+.logo{
+
+    width:95px;
+
+    height:95px;
+
+    object-fit:contain;
+
+    margin-bottom:15px;
+
+}
+
+.header h1{
+
+    font-size:26px;
+
+    color:#0D47A1;
+
+    font-weight:700;
+
+}
+
+.header p{
+
+    margin-top:6px;
+
+    color:#444;
+
+    font-size:15px;
+
+}
+
+/* ===============================
+   CARD TITLE
+================================ */
+
+.card-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+}
+
+.card-title span{
+
+    font-size:24px;
+
+}
+
+.card-title h2{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#0D47A1;
+
+}
+
+/* ===============================
+   SCANNER
+================================ */
+
+.scanner-card{
+
+    padding:20px;
+
+    margin-bottom:22px;
+
+}
+
+#reader{
+
+    width:100%;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    background:#fff;
+
+    border:2px dashed #90CAF9;
+
+    padding:8px;
+
+}
+
+.scanner-status{
+
+    margin-top:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    font-size:14px;
+
+    font-weight:500;
+
+}
+
+.status-dot{
+
+    width:12px;
+
+    height:12px;
+
+    background:#00C853;
+
+    border-radius:50%;
+
+    animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(.8);
+
+opacity:.6;
+
+}
+
+50%{
+
+transform:scale(1.2);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(.8);
+
+opacity:.6;
+
+}
+
+}
+
+/* ===============================
+   STUDENT CARD
+================================ */
+
+.student-card{
+
+    padding:20px;
+
+    margin-bottom:22px;
+
+}
+
+.form-group{
+
+    margin-bottom:18px;
+
+}
+
+.form-group:last-child{
+
+    margin-bottom:0;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#0D47A1;
+
+}
+
+.form-group input{
+
+    width:100%;
+
+    height:52px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:14px;
+
+    padding:0 16px;
+
+    font-size:15px;
+
+    background:rgba(255,255,255,.85);
+
+    color:#1d3557;
+
+    font-weight:500;
+
+}
+
+/* =====================================================
+   STATUS PRESENSI
+===================================================== */
+
+.status-card{
+
+    padding:20px;
+
+    margin-bottom:22px;
+
+}
+
+.radio-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.radio-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+    padding:14px 16px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.65);
+
+    transition:all .3s ease;
+
+    border:2px solid transparent;
+
+}
+
+.radio-item:hover{
+
+    background:rgba(255,255,255,.9);
+
+    transform:translateY(-2px);
+
+}
+
+.radio-item input{
+
+    width:20px;
+
+    height:20px;
+
+    accent-color:#1565C0;
+
+    cursor:pointer;
+
+}
+
+.radio-item span{
+
+    font-size:15px;
+
+    font-weight:500;
+
+    color:#1d3557;
+
+}
+
+/* ===================================
+   HALANGAN
+=================================== */
+
+#halanganContainer{
+
+    margin-top:16px;
+
+    padding-top:16px;
+
+    border-top:1px solid rgba(255,255,255,.4);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+/* ===================================
+   BUTTON
+=================================== */
+
+.action-area{
+
+    margin-top:24px;
+
+}
+
+.btn-primary{
+
+    width:100%;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        135deg,
+        #1565C0,
+        #42A5F5
+    );
+
+    color:#fff;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:all .3s ease;
+
+    box-shadow:
+        0 12px 24px rgba(21,101,192,.35);
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.btn-primary:active{
+
+    transform:scale(.98);
+
+}
+
+/* ===================================
+   LOADING
+=================================== */
+
+.loading{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:9999;
+
+    backdrop-filter:blur(5px);
+
+}
+
+.spinner{
+
+    width:70px;
+
+    height:70px;
+
+    border:7px solid rgba(255,255,255,.35);
+
+    border-top:7px solid white;
+
+    border-radius:50%;
+
+    animation:spin .9s linear infinite;
+
+}
+
+.loading p{
+
+    margin-top:18px;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* ===================================
+   TOAST
+=================================== */
+
+.toast{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:28px;
+
+    transform:translateX(-50%) translateY(120px);
+
+    min-width:280px;
+
+    max-width:90%;
+
+    background:#1565C0;
+
+    color:white;
+
+    padding:16px 22px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.3);
+
+    transition:.4s ease;
+
+    z-index:99999;
+
+}
+
+.toast.show{
+
+    transform:translateX(-50%) translateY(0);
+
+}
+
+/* ===================================
+   UTILITIES
+=================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/* ===================================
+   INPUT FOCUS
+=================================== */
+
+input:focus{
+
+    outline:none;
+
+    border:2px solid #42A5F5;
+
+}
+
+/* ===================================
+   CARD ANIMATION
+=================================== */
+
+.glass{
+
+    transition:.35s ease;
+
+}
+
+.glass:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width:480px){
+
+    .container{
+
+        padding:18px 14px 40px;
+
+    }
+
+    .header{
+
+        padding:22px;
+
+    }
+
+    .logo{
+
+        width:80px;
+
+        height:80px;
+
+    }
+
+    .header h1{
+
+        font-size:22px;
+
+    }
+
+    .card-title h2{
+
+        font-size:17px;
+
+    }
+
+    .btn-primary{
+
+        height:56px;
+
+        font-size:16px;
+
+    }
+
+}
+
+/* ===================================
+   SCROLLBAR
+=================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#64B5F6;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#E3F2FD;
+
+}
+
+/* ===================================
+   END OF FILE
+=================================== */

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Presensi Sholat Dzuhur | SMA Negeri 15 Surabaya</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Background Blur -->
+    <div class="background-circle circle-1"></div>
+    <div class="background-circle circle-2"></div>
+
+    <!-- Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header glass">
+
+            <img
+                src="assets/logo-sekolah.png"
+                alt="Logo SMA Negeri 15 Surabaya"
+                class="logo">
+
+            <h1>
+                Presensi Sholat Dzuhur
+            </h1>
+
+            <p>
+                SMA Negeri 15 Surabaya
+            </p>
+
+        </header>
+
+        <!-- Scanner -->
+        <section class="glass scanner-card">
+
+            <div class="card-title">
+
+                <span>📷</span>
+
+                <h2>Scanner QR Code</h2>
+
+            </div>
+
+            <div id="reader"></div>
+
+            <div class="scanner-status">
+
+                <span class="status-dot"></span>
+
+                Scanner Aktif
+
+            </div>
+
+        </section>
+
+        <!-- Informasi Siswa -->
+        <section class="glass student-card">
+
+            <div class="card-title">
+
+                <span>🎓</span>
+
+                <h2>Data Siswa</h2>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Nomor Induk
+                </label>
+
+                <input
+                    type="text"
+                    id="nomorInduk"
+                    readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Nama Siswa
+                </label>
+
+                <input
+                    type="text"
+                    id="namaSiswa"
+                    readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Kelas
+                </label>
+
+                <input
+                    type="text"
+                    id="kelasSiswa"
+                    readonly>
+
+            </div>
+
+        </section>
+
+        <!-- Status -->
+        <section class="glass status-card">
+
+            <div class="card-title">
+
+                <span>📝</span>
+
+                <h2>Status Presensi</h2>
+
+            </div>
+
+            <div class="radio-group">
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="status"
+                        value="Hadir"
+                        checked>
+
+                    <span>Hadir</span>
+
+                </label>
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="status"
+                        value="Berhalangan">
+
+                    <span>Berhalangan</span>
+
+                </label>
+
+            </div>
+
+            <!-- Detail Berhalangan -->
+
+            <div
+                id="halanganContainer"
+                class="hidden">
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="halangan"
+                        value="Uzur Syar'i">
+
+                    <span>Uzur Syar'i</span>
+
+                </label>
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="halangan"
+                        value="Kegiatan di Luar Sekolah">
+
+                    <span>Kegiatan di Luar Sekolah</span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- Tombol -->
+        <section class="action-area">
+
+            <button
+                id="btnSimpan"
+                class="btn-primary">
+
+                ✅ Simpan Presensi
+
+            </button>
+
+        </section>
+
+        <!-- Loading -->
+
+        <div
+            id="loading"
+            class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <p>
+                Mengirim data...
+            </p>
+
+        </div>
+
+        <!-- Toast -->
+
+        <div
+            id="toast"
+            class="toast">
+
+            <span id="toastMessage">
+
+            </span>
+
+        </div>
+
+    <!-- Library QR Scanner -->
+    <script src="https://unpkg.com/html5-qrcode" defer></script>
+
+    <!-- Konfigurasi -->
+    <script src="js/config.js" defer></script>
+
+    <!-- API Google Apps Script -->
+    <script src="js/api.js" defer></script>
+
+    <!-- QR Scanner -->
+    <script src="js/scanner.js" defer></script>
+
+    <!-- Main -->
+    <script src="js/main.js" defer></script>
+
+</body>
+
+</html>        
